@@ -15,7 +15,7 @@ export default function LotteryStateDisplay() {
       const contract = new ethers.Contract(
         LOTTTERY_CONTRACT_ADDRESS,
         LotteryABI,
-        provider
+        provider,
       );
 
       const state = await contract.getLotteryState();

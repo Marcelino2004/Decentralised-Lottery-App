@@ -1,5 +1,5 @@
 export const LOTTTERY_CONTRACT_ADDRESS =
-  "0xdc6aad1B4E2a721CF6712AFF4A88A71Bd07Fc8b0";
+  "0xBD52e6231987afDD277Ef23d19863c68EEd2b575";
 
 export const LotteryABI = [
   {

@@ -58,7 +58,7 @@ export default function ManualHeader() {
       const contract = new ethers.Contract(
         LOTTTERY_CONTRACT_ADDRESS,
         LotteryABI,
-        provider
+        provider,
       );
 
       const state = await contract.getLotteryState();
@@ -99,9 +99,10 @@ export default function ManualHeader() {
       const contract = new ethers.Contract(
         LOTTTERY_CONTRACT_ADDRESS,
         LotteryABI,
-        signer
+        signer,
       );
       const tx = await contract.enterLottery({ value: entranceFee });
+      console.log("Entrance fee being sent:", entranceFee);
       await tx.wait();
       alert("Successfully entered the lottery!");
       setHasEntered(true); // mark as entered

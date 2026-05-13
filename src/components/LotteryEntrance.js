@@ -2,6 +2,7 @@ import { useWeb3Contract } from "react-moralis";
 import LotteryState from "./LotteryState";
 import PlayerNum from "./PlayerNum";
 import EntranceFee from "./EntranceFee";
+import Countdown from "./Countdown";
 
 import { useState, useEffect } from "react";
 import { ethers } from "ethers";
@@ -21,9 +22,14 @@ export default function LotteryEntrance() {
 
   return (
     <header>
+      <Countdown />
       <div>
         <h1 className="font-bold text-yellow-400 text-3xl ">
-          Prize Pool: {fee * numPlayers} Wei
+          Prize Pool:{" "}
+          {ethers.BigNumber.from(fee || "0")
+            .mul(numPlayers)
+            .toString()}{" "}
+          Wei
         </h1>
         <EntranceFee />
         <LotteryState />
@@ -45,11 +51,11 @@ function useLotteryData() {
       const contract = new ethers.Contract(
         LOTTTERY_CONTRACT_ADDRESS,
         LotteryABI,
-        provider
+        provider,
       );
       const feeFromContract = await contract.getEntranceFee();
       const playersFromContract = await contract.getNumOfPlayers();
-      setFee(feeFromContract.toNumber());
+      setFee(feeFromContract.toString());
       setNumPlayers(playersFromContract.toNumber());
     };
     fetchData();
